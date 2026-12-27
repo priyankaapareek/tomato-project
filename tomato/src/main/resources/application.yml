@@ -1,0 +1,45 @@
+server:
+  port: ${PORT:8080}
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3307/tomato?allowPublicKeyRetrieval=true&useSSL=false}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD:Dadaji@123}
+    hikari:
+      # needed so a count made after a row lock sees what other transactions just committed
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+      maximum-pool-size: 30
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  task:
+    scheduling:
+      pool:
+        size: 4
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+tomato:
+  jwt-secret: ${JWT_SECRET:change-me-this-dev-secret-is-32-bytes-or-more}
+  webhook-secret: ${WEBHOOK_SECRET:whsec_aiopen_r2_test}
+  eval-enabled: ${EVAL_ENABLED:false}
+  admin-email: ${ADMIN_EMAIL:}
+  admin-password: ${ADMIN_PASSWORD:}
+  offer-seconds: 30
+  offline-seconds: 60
+  radius-km: 5
+  rate-limit-per-minute: 60
+  razorpay-key-id: ${RAZORPAY_KEY_ID:}
+  razorpay-key-secret: ${RAZORPAY_KEY_SECRET:}
+  anthropic-api-key: ${ANTHROPIC_API_KEY:}
+  anthropic-model: ${ANTHROPIC_MODEL:claude-haiku-5-5}
